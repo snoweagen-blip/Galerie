@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de Produits Interactive</title>
+    <style>
+        /* =========================================
+           1. VARIABLES ET THÈMES
+           ========================================= */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --accent-color: #4a69bd;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Variables écrasées pour le mode sombre */
+        .dark-theme {
+            --bg-color: #1a1a2e;
+            --text-color: #e0e0e0;
+            --card-bg: #16213e;
+            --accent-color: #6a89cc;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =========================================
+           2. STYLES GLOBAUX
+           ========================================= */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: var(--transition);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .btn-toggle {
+            padding: 12px 24px;
+            cursor: pointer;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           3. GRILLE DE LA GALERIE
+           ========================================= */
+        .gallery {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        /* =========================================
+           4. STYLES DES CARTES ET SURVOL
+           ========================================= */
+        .card {
+            background-color: var(--card-bg);
+            width: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* L'effet de levier au survol */
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        /* Zoom sur l'image au survol de la carte */
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .card-content p {
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+            flex-grow: 1;
+            opacity: 0.9;
+        }
+
+        .btn-action {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* =========================================
+           5. ANIMATIONS D'APPARITION (FADE-IN)
+           ========================================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="light-theme">
+
+    <!-- En-tête avec le bouton de thème -->
+    <header>
+        <h1>Découverte Littéraire</h1>
+        <p>Explorez notre sélection du mois</p>
+        <button id="theme-toggle" class="btn-toggle">Passer en Mode Sombre</button>
+    </header>
+
+    <!-- Conteneur principal de la galerie -->
+    <main class="gallery">
+        
+        <!-- Carte 1 -->
+        <article class="card fade-in">
+            <div class="card-image">
+                <!-- Lien image Unsplash (Poésie) -->
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80" alt="Livre de poésie ouvert">
+            </div>
+            <div class="card-content">
+                <h3>Anthologie Poétique</h3>
+                <p>Une sélection rigoureuse des plus grands textes classiques pour nourrir l'esprit et l'imagination.</p>
+                <button class="btn-action">Découvrir</button>
+            </div>
+        </article>
+
+        <!-- Carte 2 -->
+        <article class="card fade-in">
+            <div class="card-image">
+                <!-- Lien image Unsplash (Philosophie/Essais) -->
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80" alt="Livre classique posé">
+            </div>
+            <div class="card-content">
+                <h3>Essais Philosophiques</h3>
+                <p>Une plongée fascinante au cœur de la pensée métaphysique et de la logique moderne.</p>
+                <button class="btn-action">Découvrir</button>
+            </div>
+        </article>
+
+        <!-- Carte 3 -->
+        <article class="card fade-in">
+            <div class="card-image">
+                <!-- Lien image Unsplash (Critique/Ancien) -->
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=600&q=80" alt="Livres anciens empilés">
+            </div>
+            <div class="card-content">
+                <h3>Critique Littéraire</h3>
+                <p>Analyses structurelles et études thématiques détaillées des chefs-d'œuvre du XIXe siècle.</p>
+                <button class="btn-action">Découvrir</button>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- =========================================
+         LOGIQUE JAVASCRIPT
+         ========================================= -->
+    <script>
+        // 1. GESTION DU CHANGEMENT DE THÈME
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            // Bascule la classe sur la balise body
+            body.classList.toggle('dark-theme');
+            
+            // Met à jour le texte du bouton en fonction de l'état
+            if (body.classList.contains('dark-theme')) {
+                themeToggle.textContent = 'Passer en Mode Clair';
+            } else {
+                themeToggle.textContent = 'Passer en Mode Sombre';
+            }
+        });
+
+        // 2. GESTION DE L'ANIMATION AU DÉFILEMENT (Intersection Observer)
+        // Configuration de l'observateur (se déclenche quand 15% de la carte est visible)
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px" // Déclenche un peu avant que le bas de l'écran ne touche l'élément
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Ajoute la classe 'appear' pour déclencher le CSS
+                    entry.target.classList.add('appear');
+                    // On arrête d'observer la carte une fois qu'elle est apparue
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Sélectionne toutes les cartes et demande à l'observateur de les surveiller
+        document.querySelectorAll('.fade-in').forEach((card, index) => {
+            // Petit bonus : on ajoute un délai progressif via JS pour un effet de cascade
+            card.style.transitionDelay = `${index * 0.15}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
